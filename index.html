@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Aldo Facundo Vera Maras</title>
+    <meta name="description" content="Portafolio de Aldo Facundo Vera Maras, estudiante de Análisis de Sistemas. Aplicaciones de gestión en Python para instituciones y talleres.">
+    <meta name="theme-color" content="#f6f7fb">
+
+    <!-- Aplica el tema guardado antes de pintar para evitar parpadeos -->
+    <script>
+        (function () {
+            try {
+                var guardado = localStorage.getItem('portfolio-tema');
+                var sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = guardado || (sistemaOscuro ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+
+    <!-- Fuentes e iconos autohospedados para que la app funcione sin conexión -->
+    <link href="vendor/fonts/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendor/devicon/devicon.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <noscript>
+        <style>
+            .reveal { opacity: 1; transform: none; }
+        </style>
+    </noscript>
+</head>
+<body>
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="site-header" id="site-header">
+        <div class="nav-container">
+            <a href="#inicio" class="brand" aria-label="Aldo Vera, ir al inicio">
+                <span class="brand-mark">AV</span>
+                <span class="brand-text">
+                    Aldo Vera
+                    <small>Análisis de Sistemas</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio" class="nav-link is-active">Inicio</a></li>
+                    <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+                    <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
+                    <li><a href="#portafolio" class="nav-link">Proyectos</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <label class="theme-switch" id="theme-switch" title="Cambiar entre modo claro y oscuro">
+                    <input type="checkbox" id="theme-toggle" role="switch" aria-label="Modo claro">
+                    <span class="slider">
+                        <span class="star star_1"></span>
+                        <span class="star star_2"></span>
+                        <span class="star star_3"></span>
+                        <svg class="cloud" viewBox="0 0 120 66" aria-hidden="true" focusable="false">
+                            <path d="M41.5 60H96c11 0 20-9 20-20 0-10-8-18-18-19C96 10 86 2 74 2 61 2 50 11 48 24 36 24 26 34 26 46c0 8 6 14 15.5 14Z" fill="#ffffff"/>
+                        </svg>
+                    </span>
+                </label>
+
+                <button class="burger" id="burger-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <main id="contenido">
+
+        <!-- ============ INICIO ============ -->
+        <section id="inicio" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="blob blob-1"></span>
+                <span class="blob blob-2"></span>
+                <span class="grid-lines"></span>
+            </div>
+
+            <div class="hero-inner">
+                <div class="hero-copy reveal">
+                    <span class="badge">
+                        <span class="dot" aria-hidden="true"></span>
+                        Disponible para pasantías y proyectos
+                    </span>
+
+                    <h1>Hola, soy<br><span class="grad-text">Aldo Vera.</span></h1>
+
+                    <p class="lead">
+                        Estudiante de la <strong>Tecnicatura en Análisis de Sistemas</strong>. Construyo
+                        aplicaciones de gestión completas: modelo los datos, diseño la interfaz y
+                        automatizo lo que hoy se hace a mano.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#portafolio" class="btn btn-shine">
+                            Ver proyectos
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="#contacto" class="btn btn-ghost">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            Contactarme
+                        </a>
+                    </div>
+
+                    <ul class="hero-meta">
+                        <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python + Flet</li>
+                        <li><i class="fa-solid fa-database" aria-hidden="true"></i> SQLite</li>
+                        <li><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF &amp; WhatsApp</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal" style="--delay: 120ms">
+                    <div class="avatar-card">
+                        <div class="avatar-ring">
+                            <div class="avatar-core">
+                                <span class="avatar-initials">AV</span>
+                            </div>
+                        </div>
+
+                        <div class="float-chip chip-1"><i class="devicon-python-plain" aria-hidden="true"></i> Python</div>
+                        <div class="float-chip chip-2"><i class="devicon-sqlite-plain" aria-hidden="true"></i> SQLite</div>
+                        <div class="float-chip chip-3"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Flet</div>
+
+                        <div class="avatar-caption">
+                            <strong>Aldo Facundo Vera Maras</strong>
+                            <span>Analista de Sistemas en formación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SOBRE MÍ ============ -->
+        <section id="sobre-mi" class="section">
+            <div class="section-head reveal">
+                <span class="kicker">Sobre mí</span>
+                <h2>Del problema al sistema</h2>
+                <p>Me interesa el punto donde la lógica del negocio se convierte en una herramienta que alguien usa todos los días.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>
+                        Estoy cursando la <strong>Tecnicatura en Análisis de Sistemas</strong>, donde trabajo
+                        relevamiento, modelado de datos y desarrollo de software. Disfruto tanto ordenar la
+                        información en un buen esquema relacional como cuidar que la pantalla final sea clara.
+                    </p>
+                    <p>
+                        Mis proyectos nacen de necesidades reales: una institución que necesitaba ordenar
+                        designaciones, horarios y constancias, y un taller que necesitaba presupuestar y cobrar
+                        sin perder tiempo. En ambos casos el resultado es una aplicación de escritorio en
+                        Python sobre SQLite, con roles de usuario, reportes y copias de seguridad.
+                    </p>
+
+                    <div class="principle">
+                        <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
+                        <p>Mi enfoque: <strong>entender el proceso</strong>, modelar los datos y después construir la interfaz.</p>
+                    </div>
+
+                    <ul class="tag-list">
+                        <li class="tag"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Análisis de Sistemas</li>
+                        <li class="tag"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Diagramas UML</li>
+                        <li class="tag"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Metodologías Ágiles</li>
+                        <li class="tag"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Modelado de Datos</li>
+                        <li class="tag"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentación Técnica</li>
+                        <li class="tag"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Roles y Permisos</li>
+                    </ul>
+                </div>
+
+                <div class="about-side">
+                    <article class="info-card reveal">
+                        <div class="info-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Formación</h3>
+                            <p class="info-title">Tecnicatura en Análisis de Sistemas</p>
+                            <p class="info-sub">En curso · Análisis, bases de datos y desarrollo</p>
+                        </div>
+                    </article>
+
+                    <article class="info-card reveal" style="--delay: 80ms">
+                        <div class="info-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Cómo trabajo</h3>
+                            <ul class="mini-list">
+                                <li>Relevamiento del proceso y casos de uso</li>
+                                <li>Modelo entidad-relación y diccionario de datos</li>
+                                <li>Interfaz de escritorio y validaciones</li>
+                                <li>Reportes, respaldos y documentación</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TECNOLOGÍAS ============ -->
+        <section id="tecnologias" class="section section-alt">
+            <div class="section-head reveal">
+                <span class="kicker">Tecnologías</span>
+                <h2>Herramientas que uso</h2>
+                <p>Lenguajes de la carrera, desarrollo de escritorio y todo lo necesario para llevar los datos a un documento.</p>
+            </div>
+
+            <div class="tech-grid">
+                <article class="tech-card reveal">
+                    <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Lenguajes</h3>
+                    <div class="tech-list">
+                        <div class="tech-item"><i class="devicon-c-plain" aria-hidden="true"></i><span>C</span></div>
+                        <div class="tech-item"><i class="devicon-cplusplus-plain" aria-hidden="true"></i><span>C++</span></div>
+                        <div class="tech-item"><i class="devicon-python-plain" aria-hidden="true"></i><span>Python</span></div>
+                        <div class="tech-item"><i class="devicon-javascript-plain" aria-hidden="true"></i><span>JavaScript</span></div>
+                        <div class="tech-item"><i class="devicon-php-plain" aria-hidden="true"></i><span>PHP</span></div>
+                        <div class="tech-item"><i class="devicon-azuresqldatabase-plain" aria-hidden="true"></i><span>SQL</span></div>
+                    </div>
+                </article>
+
+                <article class="tech-card reveal" style="--delay: 60ms">
+                    <h3><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Escritorio</h3>
+                    <div class="tech-list tech-list-2">
+                        <div class="tech-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Flet</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>fpdf2</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-table" aria-hidden="true"></i><span>CSV</span></div>
+                        <div class="tech-item"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>PDF / HTML</span></div>
+                    </div>
+                </article>
+
+                <article class="tech-card reveal" style="--delay: 120ms">
+                    <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Bases de datos</h3>
+                    <div class="tech-list tech-list-2">
+                        <div class="tech-item"><i class="devicon-sqlite-plain" aria-hidden="true"></i><span>SQLite</span></div>
+                        <div class="tech-item"><i class="devicon-mysql-plain" aria-hidden="true"></i><span>MySQL</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MS Access</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>DER / UML</span></div>
+                    </div>
+                </article>
+
+                <article class="tech-card reveal" style="--delay: 180ms">
+                    <h3><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Web</h3>
+                    <div class="tech-list tech-list-2">
+                        <div class="tech-item"><i class="devicon-html5-plain" aria-hidden="true"></i><span>HTML5</span></div>
+                        <div class="tech-item"><i class="devicon-css3-plain" aria-hidden="true"></i><span>CSS3</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-window-restore" aria-hidden="true"></i><span>Responsive</span></div>
+                        <div class="tech-item"><i class="fa-solid fa-universal-access" aria-hidden="true"></i><span>Accesibilidad</span></div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="tool-strip reveal">
+                <span class="tool-strip-label"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Entorno de trabajo</span>
+                <ul>
+                    <li><i class="devicon-vscode-plain" aria-hidden="true"></i> VS Code</li>
+                    <li><i class="devicon-git-plain" aria-hidden="true"></i> Git</li>
+                    <li><i class="fa-brands fa-windows" aria-hidden="true"></i> Windows</li>
+                    <li><i class="fa-solid fa-terminal" aria-hidden="true"></i> PowerShell</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ PROYECTOS ============ -->
+        <section id="portafolio" class="section">
+            <div class="section-head reveal">
+                <span class="kicker">Proyectos</span>
+                <h2>Software que ya está en uso</h2>
+                <p>Dos aplicaciones de escritorio completas, pensadas para procesos concretos y con documentación para operarlas.</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- Proyecto: TECNO EXPRESS -->
+                <article class="project-card reveal" data-project="tecno">
+                    <div class="project-media">
+                        <img src="imagen/tecno-inicio.png" alt="Pantalla de inicio de TECNO EXPRESS con el panel del taller" loading="lazy">
+                        <span class="project-status">Aplicación de escritorio</span>
+                        <div class="media-action"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ver capturas</div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Flet</span>
+                            <span>SQLite</span>
+                        </div>
+
+                        <h3>TECNO EXPRESS · Gestión de taller</h3>
+                        <p class="project-sub">Servicio técnico multimarca · Salta, Argentina</p>
+                        <p class="project-desc">
+                            Sistema para administrar un taller de reparaciones de celulares: órdenes,
+                            presupuestos con PDF, envío por WhatsApp, inventario, caja y ganancias.
+                        </p>
+
+                        <ul class="project-highlights">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Órdenes con falla, clave del equipo, garantía y estado.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Presupuesto en PDF y envío directo al WhatsApp del cliente.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Stock con alertas, caja diaria y reportes de margen.</li>
+                        </ul>
+
+                        <div class="project-footer">
+                            <button class="btn btn-ghost btn-small" type="button" data-open-project="tecno">
+                                Ver detalles
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <span class="project-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyecto: GESTIÓN DOCENTE -->
+                <article class="project-card reveal" data-project="docente" style="--delay: 100ms">
+                    <div class="project-media media-docente">
+                        <img src="imagen/logo-instituto.png" alt="Logo del Instituto de Carreras Superiores N° 6034" loading="lazy" class="media-logo">
+                        <div class="media-docente-text">
+                            <span>I.C.S. N° 6034</span>
+                            <strong>Gestión Docente</strong>
+                            <small>Anexo El Galpón</small>
+                        </div>
+                        <span class="project-status">Aplicación de escritorio</span>
+                        <div class="media-action"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ver detalles</div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Flet</span>
+                            <span>fpdf2</span>
+                        </div>
+
+                        <h3>Sistema de Gestión Docente</h3>
+                        <p class="project-sub">I.C.S. N° 6034 · Anexo El Galpón</p>
+                        <p class="project-desc">
+                            Plataforma académica para administrar plantel docente, designaciones, horarios
+                            y constancias del instituto, con cuatro niveles de acceso y documentos oficiales.
+                        </p>
+
+                        <ul class="project-highlights">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Docentes, carreras, materias y designaciones con exportación CSV.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Constancias de trabajo y examen en PDF o HTML.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Horarios semanales, licencias y usuarios con roles.</li>
+                        </ul>
+
+                        <div class="project-footer">
+                            <button class="btn btn-ghost btn-small" type="button" data-open-project="docente">
+                                Ver detalles
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <span class="project-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ============ CONTACTO ============ -->
+        <section id="contacto" class="section">
+            <div class="contact-card reveal">
+                <span class="kicker">Contacto</span>
+                <h2>¿Trabajamos juntos?</h2>
+                <p>
+                    Estoy disponible para pasantías, proyectos académicos y oportunidades iniciales
+                    en análisis de sistemas o desarrollo de software.
+                </p>
+
+                <div class="contact-actions">
+                    <a href="mailto:aldo18540@gmail.com" class="btn btn-shine">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        aldo18540@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com" rel="noopener" class="btn btn-ghost">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        LinkedIn
+                    </a>
+                </div>
+
+                <p class="contact-note"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Salta, Argentina · Respuesta en 24 h</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="brand-mark small">AV</span>
+            <p>&copy; <span id="year">2026</span> Aldo Facundo Vera Maras. Todos los derechos reservados.</p>
+            <a href="#inicio" class="back-top" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <!-- ============ MODAL DE PROYECTO ============ -->
+    <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+        <div class="modal-shell">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar detalles">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="modal-media" id="modal-media"></div>
+
+            <div class="modal-body">
+                <div class="project-tags" id="modal-tags"></div>
+                <h3 id="modal-title"></h3>
+                <p class="project-sub" id="modal-sub"></p>
+                <p id="modal-desc"></p>
+
+                <h4>Qué incluye</h4>
+                <ul class="modal-features" id="modal-features"></ul>
+
+                <h4>Stack técnico</h4>
+                <div class="modal-stack" id="modal-stack"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
